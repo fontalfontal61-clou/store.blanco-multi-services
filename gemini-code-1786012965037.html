@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blanco Multi-Services Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #333;
+        }
+
+        /* Header / Navigasyon */
+        header {
+            background-color: #1a2332;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: 1px solid #27ae60;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links button.active, .nav-links button:hover {
+            background-color: #27ae60;
+        }
+
+        /* Kontni prensipal */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h1 {
+            color: #1a2332;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Vitrin Pwodwi (Store Grid) */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 160px;
+            background-color: #e2e8f0;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #718096;
+            font-weight: 700;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #219653;
+        }
+
+        .btn-secondary {
+            background-color: #3182ce;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2b6cb0;
+        }
+
+        .btn-danger {
+            background-color: #c0392b;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            width: auto;
+        }
+
+        /* Seksyon Pwofil Store ak Kontakte Nou */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .info-card h3 {
+            color: #1a2332;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-info-box {
+            background: #f0fff4;
+            border: 1px solid #27ae60;
+            padding: 20px;
+            border-radius: 8px;
+            color: #2d3748;
+        }
+
+        .contact-form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Seksyon Ajoute Pwodwi (Admin) */
+        .admin-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #27ae60;
+        }
+
+        /* Tablo Lis Pwodwi nan Admin */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #1a2332;
+            color: white;
+        }
+
+        /* Modal Peman (Checkout Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y. auto;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1a2332;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .payment-option {
+            flex: 1;
+            border: 2px solid #cbd5e0;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .payment-option.selected {
+            border-color: #27ae60;
+            background-color: #f0fff4;
+            color: #27ae60;
+        }
+
+        .agent-box {
+            background: #f0fff4;
+            border: 1px dashed #27ae60;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #2d3748;
+        }
+
+        .close-btn {
+            background: #718096;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-title">Blanco Multi-Services Store</div>
+        <div class="nav-links">
+            <button id="btnShop" class="active" onclick="chanjeSeksyon('shop')">🛍️ Magazen an</button>
+            <button id="btnProfile" onclick="chanjeSeksyon('profile')">ℹ️ Pwofil Store</button>
+            <button id="btnContact" onclick="chanjeSeksyon('contact')">📞 Kontakte Nou</button>
+            <button id="btnCart" onclick="chanjeSeksyon('cart')">🛒 Panye (<span id="cartCount">0</span>)</button>
+            <button id="btnAdmin" onclick="fèDemandAdmin()">⚙️ Jere Pwodwi</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Magazen an (Client Shop View) -->
+        <div id="shopSection" class="section active">
+            <h1>Pwodwi ki Disponib yo</h1>
+            <div class="store-grid" id="storeGrid">
+                <!-- Pwodwi yo ap afiche la otomatikman -->
+            </div>
+        </div>
+
+        <!-- 2. Pwofil Store (Store Profile View) -->
+        <div id="profileSection" class="section">
+            <h1>Pwofil Store Nou an</h1>
+            <div class="info-card">
+                <h3 style="margin-top: 0;">Byenveni nan Blanco Multi-Services</h3>
+                <p><strong>Blanco Multi-Services</strong> se yon biznis ki la pou ofri w bon jan kalite pwodwi ak sèvis serye ki reponn ak bezwen w chak jou. Nou espesyalize nan vant bon jan kalite pwodwi natirèl (tankou Miel Pur) ak aksesoris élégant (tankou Hair Accessories) ansanm ak anpil lòt sèvis pwofesyonèl.</p>
+                
+                <h3>Misyon Nou</h3>
+                <p>Bay kliyan nou yo yon eksperyans achte ki fasil, rapid, epi an sekirite. Nou pran angajman pou n toujou kenbe pi bon estanda nan kalite ak sèvis kliyan.</p>
+                
+                <h3>Poukisa Chwazi Nou?</h3>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Pwodwi sètifye ak bon jan kalite garanti.</li>
+                    <li>Fasilite nan peman (Natcash ak Sogebank).</li>
+                    <li>Sèvis kliyan disponib sou WhatsApp pou reponn tout kesyon ou yo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. Kontakte Nou (Contact Us View) -->
+        <div id="contactSection" class="section">
+            <h1>Kontakte Nou</h1>
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3 style="color: #27ae60; margin-top: 0;">Enfòmasyon sou Biznis la</h3>
+                    <p style="margin-top: 10px;"><strong>📍 Adrès:</strong> Mombin-Crochu, Ayiti</p>
+                    <p style="margin-top: 8px;"><strong>📱 WhatsApp:</strong> +509 32 55 2205</p>
+                    <p style="margin-top: 8px;"><strong>⏰ Lè Travay:</strong> Lendi a Samdi (8:00 AM - 6:00 PM)</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem;"><em>Ou ka ekri nou sou WhatsApp tout lè pou nenpòt kesyon oswa kòmand espesyal.</em></p>
+                </div>
+
+                <div class="contact-form-box">
+                    <h3 style="color: #1a2332; margin-top: 0;">Voye yon Mesaj Dirèk</h3>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label>Non ou:</label>
+                        <input type="text" id="contactNom" placeholder="Non w ak siyati w...">
+                    </div>
+                    <div class="form-group">
+                        <label>Nimewo WhatsApp ou:</label>
+                        <input type="text" id="contactTel" placeholder="Eg: +509 ...">
+                    </div>
+                    <div class="form-group">
+                        <label>Mesaj ou a:</label>
+                        <textarea id="contactMesaj" rows="3" placeholder="Ekri kesyon oswa kòmantè w la isit la..."></textarea>
+                    </div>
+                    <button class="btn" onclick="voyeMesajKontak()">Voye sou WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Panye Kliyan (Cart View) -->
+        <div id="cartSection" class="section">
+            <h1>Panye ou (Panse)</h1>
+            <div id="cartItemsContainer" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <!-- Atik nan panye ap afiche la -->
+            </div>
+            <div id="cartTotalContainer" style="margin-top: 20px; font-size: 1.2rem; font-weight: bold;"></div>
+            <button class="btn" style="margin-top: 15px; max-width: 250px; display: none;" id="checkoutCartBtn" onclick="louvriCheckoutCart()">Pase Kòmand pou Tout</button>
+        </div>
+
+        <!-- 5. Jesyon Pwodwi (Admin View) -->
+        <div id="adminSection" class="section">
+            <h1>Ajoute oswa Retire Pwodwi</h1>
+            
+            <div class="admin-form">
+                <div class="form-group">
+                    <label>Non Pwodwi a</label>
+                    <input type="text" id="nonPwodwi" placeholder="Eg: Miel Pur...">
+                </div>
+                <div class="form-group">
+                    <label>Mak (Brand)</label>
+                    <input type="text" id="makPwodwi" placeholder="Eg: Blanco Bio...">
+                </div>
+                <div class="form-group">
+                    <label>Deskripsyon</label>
+                    <textarea id="descPwodwi" rows="2" placeholder="Dekri pwodwi a yon ti kras..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Pri (HTG)</label>
+                    <input type="number" id="priPwodwi" placeholder="Eg: 350">
+                </div>
+                <div class="form-group">
+                    <label>Chwazi Foto nan Galeri w la (Ouswa kite vid)</label>
+                    <input type="file" id="imajDosye" accept="image/*">
+                </div>
+                <button class="btn" onclick="ajoutePwodwi()">Anrejistre Pwodwi a</button>
+            </div>
+
+            <h2>Lis Pwodwi aktyèl yo</h2>
+            <table style="margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Non</th>
+                        <th>Mak</th>
+                        <th>Pri</th>
+                        <th>Aksyon</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Modal Peman (Checkout Modal) -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalProductName">Pase Kòmand</div>
+            <p id="modalProductPrice" style="color: #27ae60; font-weight: bold; margin-bottom: 15px;"></p>
+            
+            <label>Chwazi Mòd Peman:</label>
+            <div class="payment-options">
+                <div class="payment-option selected" id="optNatcash" onclick="chwaziPeman('natcash')">Natcash</div>
+                <div class="payment-option" id="optSogebank" onclick="chwaziPeman('sogebank')">Sogebank</div>
+            </div>
+
+            <!-- Enfòmasyon Ajan Natcash -->
+            <div id="natcashDetails">
+                <div class="agent-box">
+                    <strong>📱 Enfòmasyon Ajan Natcash:</strong><br>
+                    - Kòd Ajan: <strong style="color: #c0392b;">297196</strong><br>
+                    - Non Ajan: <strong>Blanco Multi-Services</strong><br><br>
+                    <em>Tanpri voye lajan an sou kòd ajan sa a anvan ou soumèt kòmand la.</em>
+                </div>
+
+                <div class="form-group">
+                    <label>Nimewo WhatsApp ou:</label>
+                    <input type="text" id="telClient" placeholder="Eg: +509 ...">
+                </div>
+
+                <div class="form-group">
+                    <label>Kòd Referans Tranzaksyon an (Reference):</label>
+                    <input type="text" id="kodTranzaksyon" placeholder="Eg: NC12345678 oswa Nimewo SMS la">
+                </div>
+            </div>
+
+            <!-- Detay Peman Sogebank -->
+            <div id="sogebankDetails" style="display: none; margin-bottom: 15px;">
+                <div class="agent-box" style="background: #fffaf0; border-color: #dd6b20;">
+                    <strong>🏦 Nòt Peman Sogebank:</strong><br>
+                    <em>Se ou menm k ap voye enfòmasyon bankè pou yo ka fè depo a. Lè depo a fèt, tanpri mete foto resi tranzaksyon an nan espas ki anba a.</em>
+                </div>
+
+                <div class="form-group">
+                    <label>Nimewo WhatsApp ou:</label>
+                    <input type="text" id="telClientSogebank" placeholder="Eg: +509 ...">
+                </div>
+
+                <div class="form-group">
+                    <label>Telechaje Foto Resi Depo a:</label>
+                    <input type="file" id="resiSogebank" accept="image/*">
+                </div>
+            </div>
+
+            <button class="btn" onclick="konfimeEpiPeye()">Voye Kòmand sou WhatsApp</button>
+            <button class="btn close-btn" onclick="fèmenModal()">Anile</button>
+        </div>
+    </div>
+
+    <script>
+        // Nimewo WhatsApp ou mete a
+        const WHATSAPP_NUMBER = "50932552205"; 
+
+        // Chaje pwodwi yo nan LocalStorage
+        let pwodwiList = [];
+        try {
+            let saved = localStorage.getItem('blanco_products');
+            if (saved) {
+                pwodwiList = JSON.parse(saved);
+            } else {
+                pwodwiList = [
+                    { id: 1, non: "Miel Pur", mak: "Blanco Bio", desc: "Miel natirèl bon kalite pou sante w.", pri: 350, imaj: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=400&q=80" },
+                    { id: 2, non: "Hair Accessories", mak: "Blanco Style", desc: "Akseswa cheve elegant pou tout okazyon.", pri: 150, imaj: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=400&q=80" }
+                ];
+            }
+        } catch (e) {
+            pwodwiList = [];
+        }
+
+        let panye = [];
+        let metyePemanChwazi = "natcash";
+        let aktifPwodwiAchte = null;
+        let isCartCheckout = false;
+        
+        const ADMIN_PASSWORD = "blanco2026";
+
+        function sovePwodwi() {
+            try {
+                localStorage.setItem('blanco_products', JSON.stringify(pwodwiList));
+            } catch (err) {
+                alert("Atansyon: Memwa navigatè a plen.");
+            }
+        }
+
+        function fèDemandAdmin() {
+            let modpasAntre = prompt("Antre modpas Admin lan pou jere pwodwi yo:");
+            if (modpasAntre === ADMIN_PASSWORD) {
+                chanjeSeksyon('admin');
+            } else if (modpasAntre !== null) {
+                alert("Modpas la pa kòrèk! Aksè refize.");
+            }
+        }
+
+        function chanjeSeksyon(seksyon) {
+            document.getElementById('shopSection').classList.remove('active');
+            document.getElementById('profileSection').classList.remove('active');
+            document.getElementById('contactSection').classList.remove('active');
+            document.getElementById('cartSection').classList.remove('active');
+            document.getElementById('adminSection').classList.remove('active');
+            
+            document.getElementById('btnShop').classList.remove('active');
+            document.getElementById('btnProfile').classList.remove('active');
+            document.getElementById('btnContact').classList.remove('active');
+            document.getElementById('btnCart').classList.remove('active');
+            document.getElementById('btnAdmin').classList.remove('active');
+
+            if (seksyon === 'shop') {
+                document.getElementById('shopSection').classList.add('active');
+                document.getElementById('btnShop').classList.add('active');
+                aficheMagazen();
+            } else if (seksyon === 'profile') {
+                document.getElementById('profileSection').classList.add('active');
+                document.getElementById('btnProfile').classList.add('active');
+            } else if (seksyon === 'contact') {
+                document.getElementById('contactSection').classList.add('active');
+                document.getElementById('btnContact').classList.add('active');
+            } else if (seksyon === 'cart') {
+                document.getElementById('cartSection').classList.add('active');
+                document.getElementById('btnCart').classList.add('active');
+                afichePanye();
+            } else if (seksyon === 'admin') {
+                document.getElementById('adminSection').classList.add('active');
+                document.getElementById('btnAdmin').classList.add('active');
+                aficheAdminTablo();
+            }
+        }
+
+        function aficheMagazen() {
+            let grid = document.getElementById('storeGrid');
+            grid.innerHTML = "";
+
+            if (pwodwiList.length === 0) {
+                grid.innerHTML = `<p style="color: #718096;">Pa gen pwodwi ki disponib pou kounye a.</p>`;
+                return;
+            }
+
+            pwodwiList.forEach(p => {
+                let imgDefault = p.imaj ? p.imaj : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80";
+                let card = document.createElement('div');
+                card.className = "product-card";
+                card.innerHTML = `
+                    <img src="${imgDefault}" class="product-img" alt="${p.non}">
+                    <div class="product-info">
+                        <div class="product-brand">${p.mak || 'Blanco'}</div>
+                        <div class="product-name">${p.non}</div>
+                        <div class="product-desc">${p.desc || ''}</div>
+                        <div class="product-price">${p.pri} HTG</div>
+                        <div class="btn-group">
+                            <button class="btn btn-secondary" onclick="meteNanPanye(${p.id})">Mete nan Panye</button>
+                            <button class="btn" onclick="louvriCheckout(${p.id})">Achte</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function meteNanPanye(id) {
+            let pwodwi = pwodwiList.find(p => p.id === id);
+            if (pwodwi) {
+                panye.push(pwodwi);
+                document.getElementById('cartCount').innerText = panye.length;
+                alert(`"${pwodwi.non}" mete nan panye a avèk siksè!`);
+            }
+        }
+
+        function afichePanye() {
+            let container = document.getElementById('cartItemsContainer');
+            let totalContainer = document.getElementById('cartTotalContainer');
+            let btnCheckout = document.getElementById('checkoutCartBtn');
+            container.innerHTML = "";
+
+            if (panye.length === 0) {
+                container.innerHTML = `<p style="color: #718096;">Panye ou vid pou kounye a.</p>`;
+                totalContainer.innerHTML = "";
+                btnCheckout.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            panye.forEach((item, index) => {
+                total += item.pri;
+                let div = document.createElement('div');
+                div.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0;";
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.non}</strong> (${item.mak || 'Blanco'}) - <span style="color: #27ae60;">${item.pri} HTG</span>
+                    </div>
+                    <button class="btn btn-danger" onclick="retireNanPanye(${index})">Retire</button>
+                `;
+                container.appendChild(div);
+            });
+
+            totalContainer.innerHTML = `Total an jeneral: <span style="color: #27ae60;">${total} HTG</span>`;
+            btnCheckout.style.display = 'block';
+        }
+
+        function retireNanPanye(index) {
+            panye.splice(index, 1);
+            document.getElementById('cartCount').innerText = panye.length;
+            afichePanye();
+        }
+
+        function aficheAdminTablo() {
+            let tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = "";
+
+            if (pwodwiList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Pa gen pwodwi.</td></tr>`;
+                return;
+            }
+
+            pwodwiList.forEach((p, index) => {
+                let imgDefault = p.imaj ? p.imaj : "";
+                let row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><img src="${imgDefault}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                    <td>${p.non}</td>
+                    <td>${p.mak || '-'}</td>
+                    <td>${p.pri} HTG</td>
+                    <td><button class="btn btn-danger" onclick="efasePwodwi(${index})">Efase</button></td>
+                `;
+            });
+        }
+
+        function ajoutePwodwi() {
+            let non = document.getElementById('nonPwodwi').value.trim();
+            let mak = document.getElementById('makPwodwi').value.trim();
+            let desc = document.getElementById('descPwodwi').value.trim();
+            let pri = document.getElementById('priPwodwi').value.trim();
+            let inputFile = document.getElementById('imajDosye');
+
+            if (non === "" || pri === "") {
+                alert("Tanpri mete omwen non ak pri pwodwi a!");
+                return;
+            }
+
+            function anrejistreNanLis(imgUrl) {
+                let nouvoPwodwi = {
+                    id: Date.now(),
+                    non: non,
+                    mak: mak,
+                    desc: desc,
+                    pri: Number(pri),
+                    imaj: imgUrl || ""
+                };
+                
+                pwodwiList.push(nouvoPwodwi);
+                sovePwodwi();
+                netwayeFomilè();
+            }
+
+            if (inputFile.files && inputFile.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    anrejistreNanLis(e.target.result);
+                };
+                reader.readAsDataURL(inputFile.files[0]);
+            } else {
+                anrejistreNanLis("");
+            }
+        }
+
+        function netwayeFomilè() {
+            document.getElementById('nonPwodwi').value = "";
+            document.getElementById('makPwodwi').value = "";
+            document.getElementById('descPwodwi').value = "";
+            document.getElementById('priPwodwi').value = "";
+            document.getElementById('imajDosye').value = "";
+            aficheAdminTablo();
+            alert("Pwodwi a anrejistre avèk siksè nan magazen an!");
+        }
+
+        function efasePwodwi(index) {
+            if (confirm("Èske w vle efase pwodwi sa a nan magazen an?")) {
+                pwodwiList.splice(index, 1);
+                sovePwodwi();
+                aficheAdminTablo();
+            }
+        }
+
+        function voyeMesajKontak() {
+            let nom = document.getElementById('contactNom').value.trim();
+            let tel = document.getElementById('contactTel').value.trim();
+            let mesaj = document.getElementById('contactMesaj').value.trim();
+
+            if (nom === "" || tel === "" || mesaj === "") {
+                alert("Tanpri ranpli tout espas yo anvan ou voye mesaj la!");
+                return;
+            }
+
+            let mesajFinal = `Bonjou Blanco Multi-Services,%0AMwen rele: *${encodeURIComponent(nom)}*%0ANimewo WhatsApp mwen: *${tel}*%0A%0A*Mesaj:*%0A${encodeURIComponent(mesaj)}`;
+            let urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${mesajFinal}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        function louvriCheckout(id) {
+            isCartCheckout = false;
+            aktifPwodwiAchte = pwodwiList.find(p => p.id === id);
+            if (!aktifPwodwiAchte) return;
+
+            document.getElementById('modalProductName').innerText = "Kòmand: " + aktifPwodwiAchte.non;
+            document.getElementById('modalProductPrice').innerText = "Total pou peye: " + aktifPwodwiAchte.pri + " HTG";
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function louvriCheckoutCart() {
+            if (panye.length === 0) return;
+            isCartCheckout = true;
+            let total = panye.reduce((sum, item) => sum + item.pri, 0);
+
+            document.getElementById('modalProductName').innerText = "Kòmand Panye (" + panye.length + " atik)";
+            document.getElementById('modalProductPrice').innerText = "Total pou peye: " + total + " HTG";
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function fèmenModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function chwaziPeman(metod) {
+            metyePemanChwazi = metod;
+            if (metod === 'natcash') {
+                document.getElementById('optNatcash').classList.add('selected');
+                document.getElementById('optSogebank').classList.remove('selected');
+                document.getElementById('natcashDetails').style.display = 'block';
+                document.getElementById('sogebankDetails').style.display = 'none';
+            } else {
+                document.getElementById('optSogebank').classList.add('selected');
+                document.getElementById('optNatcash').classList.remove('selected');
+                document.getElementById('sogebankDetails').style.display = 'block';
+                document.getElementById('natcashDetails').style.display = 'none';
+            }
+        }
+
+        function konfimeEpiPeye() {
+            let mesajWhatsApp = "";
+
+            if (metyePemanChwazi === 'natcash') {
+                let telClient = document.getElementById('telClient').value.trim();
+                let kodTranzaksyon = document.getElementById('kodTranzaksyon').value.trim();
+
+                if (telClient === "" || kodTranzaksyon === "") {
+                    alert("Tanpri antre nimewo WhatsApp ou ak kòd referans tranzaksyon Natcash la!");
+                    return;
+                }
+
+                if (isCartCheckout) {
+                    let total = panye.reduce((sum, item) => sum + item.pri, 0);
+                    let lisAtik = panye.map(i => `- ${i.non} (${i.pri} HTG)`).join("\n");
+                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè peman Natcash la sou kòd ajan w lan.%0A%0A*Atik kòmande yo:*%0A${encodeURIComponent(lisAtik)}%0A%0A*Total:* ${total} HTG%0A*Nimewo WhatsApp mwen:* ${telClient}%0A*Kòd Referans:* ${kodTranzaksyon}`;
+                } else {
+                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè peman Natcash la sou kòd ajan w lan pou pwodwi sa a:%0A%0A*Pwodwi:* ${encodeURIComponent(aktifPwodwiAchte.non)}%0A*Pri:* ${aktifPwodwiAchte.pri} HTG%0A*Nimewo WhatsApp mwen:* ${telClient}%0A*Kòd Referans:* ${kodTranzaksyon}`;
+                }
+            } else {
+                let telClientSogebank = document.getElementById('telClientSogebank').value.trim();
+                let resiInput = document.getElementById('resiSogebank');
+
+                if (telClientSogebank === "") {
+                    alert("Tanpri antre nimewo WhatsApp ou!");
+                    return;
+                }
+
+                let genResi = resiInput.files && resiInput.files[0] ? "Wi (M ap voye foto a)" : "Non";
+
+                if (isCartCheckout) {
+                    let total = panye.reduce((sum, item) => sum + item.pri, 0);
+                    let lisAtik = panye.map(i => `- ${i.non} (${i.pri} HTG)`).join("\n");
+                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè depo Sogebank la epi m ap voye foto resi a ba ou.%0A%0A*Atik kòmande yo:*%0A${encodeURIComponent(lisAtik)}%0A%0A*Total:* ${total} HTG%0A*Nimewo WhatsApp mwen:* ${telClientSogebank}%0A*Resi Depo tache:* ${genResi}`;
+                } else {
+                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè depo Sogebank la pou pwodwi sa a epi m ap voye foto resi a ba ou:%0A%0A*Pwodwi:* ${encodeURIComponent(aktifPwodwiAchte.non)}%0A*Pri:* ${aktifPwodwiAchte.pri} HTG%0A*Nimewo WhatsApp mwen:* ${telClientSogebank}%0A*Resi Depo tache:* ${genResi}`;
+                }
+            }
+
+            // Louvri WhatsApp ak mesaj la
+            let urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${mesajWhatsApp}`;
+            window.open(urlWhatsApp, '_blank');
+
+            fèmenModal();
+            if (isCartCheckout) {
+                panye = [];
+                document.getElementById('cartCount').innerText = 0;
+                chanjeSeksyon('shop');
+            }
+        }
+
+        // Kòmanse sou magazen an
+        aficheMagazen();
+    </script>
+</body>
+</html>
