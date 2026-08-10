@@ -34,6 +34,7 @@
             font-size: 1.3rem;
             font-weight: bold;
             color: #27ae60;
+            cursor: pointer;
         }
 
         .nav-links {
@@ -92,13 +93,50 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .in-stock {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .out-stock {
+            background-color: #c0392b;
+            color: white;
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 180px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
         }
 
         .product-img {
-            width: 100%;
-            height: 160px;
-            background-color: #e2e8f0;
-            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-img-container:hover .product-img {
+            transform: scale(1.05);
         }
 
         .product-info {
@@ -120,6 +158,11 @@
             font-size: 1.1rem;
             font-weight: 600;
             color: #2d3748;
+            cursor: pointer;
+        }
+
+        .product-name:hover {
+            color: #27ae60;
         }
 
         .product-desc {
@@ -170,6 +213,11 @@
             padding: 6px 10px;
             font-size: 0.85rem;
             width: auto;
+        }
+
+        .btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
         }
 
         .info-card {
@@ -231,16 +279,17 @@
             color: #4a5568;
         }
 
-        input, textarea {
+        input, textarea, select {
             width: 100%;
             padding: 10px;
             border: 1px solid #cbd5e0;
             border-radius: 4px;
             font-size: 1rem;
             outline: none;
+            background: white;
         }
 
-        input:focus, textarea:focus {
+        input:focus, textarea:focus, select:focus {
             border-color: #27ae60;
         }
 
@@ -268,7 +317,7 @@
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             justify-content: center;
             align-items: center;
             z-index: 100;
@@ -279,7 +328,7 @@
             padding: 25px;
             border-radius: 8px;
             width: 100%;
-            max-width: 450px;
+            max-width: 500px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             max-height: 90vh;
             overflow-y: auto;
@@ -290,6 +339,45 @@
             font-weight: bold;
             margin-bottom: 15px;
             color: #1a2332;
+        }
+
+        .swipe-gallery {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .swipe-gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .swipe-gallery::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .swipe-img-box {
+            min-width: 100%;
+            height: 260px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .swipe-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
         }
 
         .payment-options {
@@ -333,7 +421,7 @@
 <body>
 
     <header>
-        <div class="logo-title">BLANCO MULTISERVICES & STORE</div>
+        <div class="logo-title" onclick="chanjeSeksyon('shop')">BLANCO MULTISERVICES & STORE</div>
         <div class="nav-links">
             <button id="btnShop" class="active" onclick="chanjeSeksyon('shop')">🛍️ Magazen an</button>
             <button id="btnProfile" onclick="chanjeSeksyon('profile')">ℹ️ Pwofil Store</button>
@@ -355,7 +443,7 @@
             <h1>Pwofil Store Nou an</h1>
             <div class="info-card">
                 <h3 style="margin-top: 0;">Byenveni nan Blanco Multi-Services</h3>
-                <p><strong>Blanco Multi-Services</strong> se yon biznis ki la pou ofri w bon jan kalite pwodwi ak sèvis serye ki reponn ak bezwen w chak jou.</p>
+                <p><strong>Blanco Multi-Services</strong> se yon biznis ki la pou ofri w bon jan kalite pwodwi ak sèvis serye ki reponn ak bezwen w chak jou[cite: 1].</p>
             </div>
         </div>
 
@@ -416,8 +504,16 @@
                     <input type="number" id="priPwodwi" placeholder="Eg: 350">
                 </div>
                 <div class="form-group">
-                    <label>Chwazi Foto nan Galeri w la (Ouswa kite vid)</label>
-                    <input type="file" id="imajDosye" accept="image/*">
+                    <label>Disponiblite Pwodwi a:</label>
+                    <select id="disponiblitePwodwi">
+                        <option value="disponib">Disponib (Nan Stock)</option>
+                        <option value="rek">Rèk / Sou kòmand</option>
+                        <option value="anpàn">Pa Disponib</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chwazi Plizyè Foto pou Pwodwi a:</label>
+                    <input type="file" id="imajDosyeList" accept="image/*" multiple>
                 </div>
                 <button class="btn" onclick="ajoutePwodwi()">Anrejistre Pwodwi a</button>
             </div>
@@ -428,13 +524,33 @@
                     <tr>
                         <th>Foto</th>
                         <th>Non</th>
-                        <th>Mak</th>
                         <th>Pri</th>
+                        <th>Estati</th>
                         <th>Aksyon</th>
                     </tr>
                 </thead>
                 <tbody id="adminTableBody"></tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- Modal Detay Pwodwi -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title" id="detailsProductName">Detay Pwodwi</div>
+            
+            <div class="swipe-gallery" id="detailsSwipeGallery"></div>
+            <p style="text-align: center; font-size: 0.85rem; color: #718096; margin-bottom: 10px;">👉 Glise pou wè lòt ang yo</p>
+
+            <p id="detailsProductStatus" style="font-weight: bold; margin-bottom: 8px;"></p>
+            <p id="detailsProductDesc" style="color: #4a5568; margin-bottom: 10px; font-size: 0.95rem;"></p>
+            <p id="detailsProductPrice" style="color: #27ae60; font-weight: bold; font-size: 1.2rem; margin-bottom: 15px;"></p>
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" id="detailsAddCartBtn">Mete nan Panye</button>
+                <button class="btn" id="detailsBuyBtn">Achte Kounye a</button>
+            </div>
+            <button class="btn close-btn" onclick="fèmenModalDetay()">Fèmen</button>
         </div>
     </div>
 
@@ -478,16 +594,15 @@
             </div>
 
             <button class="btn" onclick="konfimeEpiPeye()">Voye Kòmand sou WhatsApp</button>
-            <button class="btn close-btn" onclick="fèmenModal()">Anile</button>
+            <button class="btn close-btn" onclick="fèmenModalCheckout()">Anile</button>
         </div>
     </div>
 
     <!-- Firebase SDK Scripts -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Konfigirasyon Firebase ou a
         const firebaseConfig = {
           apiKey: "AIzaSyCe9NXI1FmmMPHqf9Ch-fD2gU3gloaVUWs",
           authDomain: "blanco-multiservices-store.firebaseapp.com",
@@ -510,21 +625,21 @@
         let aktifPwodwiAchte = null;
         let isCartCheckout = false;
 
-        // Fè ekspòtasyon fonksyon yo nan nivo window pou HTML la ka wè yo
         window.chanjeSeksyon = chanjeSeksyon;
         window.fèDemandAdmin = fèDemandAdmin;
         window.meteNanPanye = meteNanPanye;
+        window.louvriDetayPwodwi = louvriDetayPwodwi;
+        window.fèmenModalDetay = fèmenModalDetay;
         window.louvriCheckout = louvriCheckout;
         window.louvriCheckoutCart = louvriCheckoutCart;
+        window.fèmenModalCheckout = fèmenModalCheckout;
         window.retireNanPanye = retireNanPanye;
         window.ajoutePwodwi = ajoutePwodwi;
         window.efasePwodwi = efasePwodwi;
         window.voyeMesajKontak = voyeMesajKontak;
-        window.fèmenModal = fèmenModal;
         window.chwaziPeman = chwaziPeman;
         window.konfimeEpiPeye = konfimeEpiPeye;
 
-        // Tande chanjman an tan reyèl nan baz done Firestore la
         function koutePwodwiAnTanReyel() {
             onSnapshot(collection(db, "produits"), (snapshot) => {
                 pwodwiList = [];
@@ -575,24 +690,91 @@
                 return;
             }
             pwodwiList.forEach(p => {
-                let imgDefault = p.imaj || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80";
+                let imajArray = p.imajList && p.imajList.length > 0 ? p.imajList : [p.imaj || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80"];
+                let imgDefault = imajArray[0];
+
+                let statusVal = p.estati || "disponib";
+                let badgeClass = statusVal === "disponib" ? "in-stock" : "out-stock";
+                let badgeText = statusVal === "disponib" ? "Nan Stock" : (statusVal === "rek" ? "Sou kòmand" : "Pa Disponib");
+                let isAchteDisponib = statusVal !== "anpàn";
+
                 let card = document.createElement('div');
                 card.className = "product-card";
                 card.innerHTML = `
-                    <img src="${imgDefault}" class="product-img" alt="${p.non}">
+                    <div class="stock-badge ${badgeClass}">${badgeText}</div>
+                    <div class="product-img-container" onclick="louvriDetayPwodwi('${p.id}')">
+                        <img src="${imgDefault}" class="product-img" alt="${p.non}">
+                    </div>
                     <div class="product-info">
                         <div class="product-brand">${p.mak || 'Blanco'}</div>
-                        <div class="product-name">${p.non}</div>
+                        <div class="product-name" onclick="louvriDetayPwodwi('${p.id}')">${p.non}</div>
                         <div class="product-desc">${p.desc || ''}</div>
                         <div class="product-price">${p.pri} HTG</div>
                         <div class="btn-group">
-                            <button class="btn btn-secondary" onclick="meteNanPanye('${p.id}')">Mete nan Panye</button>
-                            <button class="btn" onclick="louvriCheckout('${p.id}')">Achte</button>
+                            <button class="btn btn-secondary" onclick="meteNanPanye('${p.id}')" ${!isAchteDisponib ? 'disabled' : ''}>Panye</button>
+                            <button class="btn" onclick="louvriCheckout('${p.id}')" ${!isAchteDisponib ? 'disabled' : ''}>Achte</button>
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
+        }
+
+        function louvriDetayPwodwi(id) {
+            let p = pwodwiList.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('detailsProductName').innerText = p.non;
+            document.getElementById('detailsProductDesc').innerText = p.desc || 'Pa gen deskripsyon.';
+            document.getElementById('detailsProductPrice').innerText = "Pri: " + p.pri + " HTG";
+
+            let statusVal = p.estati || "disponib";
+            let statusTextElem = document.getElementById('detailsProductStatus');
+            if (statusVal === "disponib") {
+                statusTextElem.innerHTML = `🟢 Estati: <span style="color: #27ae60;">Disponib nan stock</span>`;
+            } else if (statusVal === "rek") {
+                statusTextElem.innerHTML = `🟠 Estati: <span style="color: #d68910;">Rèk / Sou kòmand</span>`;
+            } else {
+                statusTextElem.innerHTML = `🔴 Estati: <span style="color: #c0392b;">Pa disponib kounye a</span>`;
+            }
+
+            let imajArray = p.imajList && p.imajList.length > 0 ? p.imajList : [p.imaj || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80"];
+            
+            let swipeGallery = document.getElementById('detailsSwipeGallery');
+            swipeGallery.innerHTML = "";
+            
+            imajArray.forEach(imgUrl => {
+                let box = document.createElement('div');
+                box.className = "swipe-img-box";
+                box.innerHTML = `<img src="${imgUrl}" class="swipe-img" alt="Ang Pwodwi">`;
+                swipeGallery.appendChild(box);
+            });
+
+            let isAchteDisponib = statusVal !== "anpàn";
+            let btnCart = document.getElementById('detailsAddCartBtn');
+            let btnBuy = document.getElementById('detailsBuyBtn');
+
+            btnCart.disabled = !isAchteDisponib;
+            btnBuy.disabled = !isAchteDisponib;
+
+            btnCart.onclick = () => {
+                if(isAchteDisponib) {
+                    meteNanPanye(p.id);
+                    fèmenModalDetay();
+                }
+            };
+            btnBuy.onclick = () => {
+                if(isAchteDisponib) {
+                    fèmenModalDetay();
+                    louvriCheckout(p.id);
+                }
+            };
+
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function fèmenModalDetay() {
+            document.getElementById('detailsModal').style.display = 'none';
         }
 
         function meteNanPanye(id) {
@@ -649,12 +831,14 @@
                 return;
             }
             pwodwiList.forEach((p) => {
+                let imajArray = p.imajList && p.imajList.length > 0 ? p.imajList : [p.imaj || ""];
+                let statusText = p.estati === "disponib" ? "Disponib" : (p.estati === "rek" ? "Rèk" : "Pa Disponib");
                 let row = tbody.insertRow();
                 row.innerHTML = `
-                    <td><img src="${p.imaj || ''}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                    <td><img src="${imajArray[0]}" style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background:#f1f5f9;"></td>
                     <td>${p.non}</td>
-                    <td>${p.mak || '-'}</td>
                     <td>${p.pri} HTG</td>
+                    <td><strong>${statusText}</strong></td>
                     <td><button class="btn btn-danger" onclick="efasePwodwi('${p.id}')">Efase</button></td>
                 `;
             });
@@ -665,38 +849,54 @@
             let mak = document.getElementById('makPwodwi').value.trim();
             let desc = document.getElementById('descPwodwi').value.trim();
             let pri = document.getElementById('priPwodwi').value.trim();
-            let inputFile = document.getElementById('imajDosye');
+            let estati = document.getElementById('disponiblitePwodwi').value;
+            let inputFileList = document.getElementById('imajDosyeList');
 
             if (non === "" || pri === "") {
                 alert("Tanpri mete non ak pri pwodwi a!");
                 return;
             }
 
-            async function saveToFirestore(imgUrl) {
-                try {
-                    await addDoc(collection(db, "produits"), {
-                        non: non,
-                        mak: mak,
-                        desc: desc,
-                        pri: Number(pri),
-                        imaj: imgUrl,
-                        createdAt: Date.now()
-                    });
-                    netwayeFomilè();
-                    alert("Pwodwi a anrejistre avèk siksè sou Firebase!");
-                } catch (e) {
-                    alert("Erè pandan anrejistreman an: " + e.message);
-                }
-            }
+            let imajArray = [];
 
-            if (inputFile.files && inputFile.files[0]) {
-                let reader = new FileReader();
-                reader.onload = async function(e) { 
-                    await saveToFirestore(e.target.result); 
-                };
-                reader.readAsDataURL(inputFile.files[0]);
+            if (inputFileList.files && inputFileList.files.length > 0) {
+                let files = Array.from(inputFileList.files);
+                let processed = 0;
+
+                for (let file of files) {
+                    let reader = new FileReader();
+                    reader.onload = async function(e) {
+                        imajArray.push(e.target.result);
+                        processed++;
+                        
+                        if (processed === files.length) {
+                            await saveToFirestore(non, mak, desc, pri, estati, imajArray);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
             } else {
-                await saveToFirestore("");
+                imajArray = ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80"];
+                await saveToFirestore(non, mak, desc, pri, estati, imajArray);
+            }
+        }
+
+        async function saveToFirestore(non, mak, desc, pri, estati, imajArray) {
+            try {
+                await addDoc(collection(db, "produits"), {
+                    non: non,
+                    mak: mak,
+                    desc: desc,
+                    pri: Number(pri),
+                    estati: estati,
+                    imajList: imajArray,
+                    imaj: imajArray[0] || "",
+                    createdAt: Date.now()
+                });
+                netwayeFomilè();
+                alert("Pwodwi a anrejistre avèk siksè nan magazen an!");
+            } catch (e) {
+                alert("Erè pandan anrejistreman an: " + e.message);
             }
         }
 
@@ -705,7 +905,8 @@
             document.getElementById('makPwodwi').value = "";
             document.getElementById('descPwodwi').value = "";
             document.getElementById('priPwodwi').value = "";
-            document.getElementById('imajDosye').value = "";
+            document.getElementById('imajDosyeList').value = "";
+            document.getElementById('disponiblitePwodwi').value = "disponib";
         }
 
         async function efasePwodwi(id) {
@@ -748,7 +949,7 @@
             document.getElementById('checkoutModal').style.display = 'flex';
         }
 
-        function fèmenModal() {
+        function fèmenModalCheckout() {
             document.getElementById('checkoutModal').style.display = 'none';
         }
 
@@ -776,7 +977,7 @@
             }
             let text = isCartCheckout ? `Kòmand panye soti nan telefòn. Tel: ${tel}` : `Kòmand pou: ${aktifPwodwiAchte.non}. Tel: ${tel} ${kodTranzak ? '- Kòd Tranzaksyon: ' + kodTranzak : ''}`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
-            fèmenModal();
+            fèmenModalCheckout();
             if (isCartCheckout) {
                 panye = [];
                 document.getElementById('cartCount').innerText = 0;
@@ -784,7 +985,6 @@
             }
         }
 
-        // Lanse koute baz done a lè paj la chaje
         koutePwodwiAnTanReyel();
     </script>
 </body>
