@@ -5,28 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blanco Multi-Services Store</title>
     
-    <!-- Firebase App (The Core Firebase SDK) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <!-- Firebase Firestore SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-    
-    <!-- Firebase Configuration -->
-    <script>
-      const firebaseConfig = {
-        apiKey: "AIzaSyCe9NXi1FmmMPHqf9Ch-fD2gU3gloaVUWs",
-        authDomain: "blanco-multiservices-store.firebaseapp.com",
-        projectId: "blanco-multiservices-store",
-        storageBucket: "blanco-multiservices-store.firebasestorage.app",
-        messagingSenderId: "743397882773",
-        appId: "1:743397882773:web:2ac47bc7fba623cf67949c",
-        measurementId: "G-ZJNK4LJXZ9"
-      };
-
-      // Inisyalize Firebase
-      firebase.initializeApp(firebaseConfig);
-      const db = firebase.firestore();
-    </script>
-
     <style>
         * {
             margin: 0;
@@ -40,7 +18,6 @@
             color: #333;
         }
 
-        /* Header / Navigasyon */
         header {
             background-color: #1a2332;
             color: white;
@@ -80,7 +57,6 @@
             background-color: #27ae60;
         }
 
-        /* Kontni prensipal */
         .container {
             max-width: 1200px;
             margin: 2rem auto;
@@ -101,7 +77,6 @@
             font-size: 1.8rem;
         }
 
-        /* Vitrin Pwodwi (Store Grid) */
         .store-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -197,7 +172,6 @@
             width: auto;
         }
 
-        /* Seksyon Pwofil Store ak Kontakte Nou */
         .info-card {
             background: white;
             padding: 25px;
@@ -236,7 +210,6 @@
             border: 1px solid #e2e8f0;
         }
 
-        /* Seksyon Ajoute Pwodwi (Admin) */
         .admin-form {
             background: white;
             padding: 20px;
@@ -271,7 +244,6 @@
             border-color: #27ae60;
         }
 
-        /* Tablo Lis Pwodwi nan Admin */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -292,7 +264,6 @@
             color: white;
         }
 
-        /* Modal Peman (Checkout Modal) */
         .modal {
             display: none;
             position: fixed;
@@ -361,7 +332,6 @@
 </head>
 <body>
 
-    <!-- Header -->
     <header>
         <div class="logo-title">BLANCO MULTISERVICES & STORE</div>
         <div class="nav-links">
@@ -374,35 +344,22 @@
     </header>
 
     <div class="container">
-
-        <!-- 1. Magazen an (Client Shop View) -->
+        <!-- 1. Magazen an -->
         <div id="shopSection" class="section active">
             <h1>Pwodwi ki Disponib yo</h1>
-            <div class="store-grid" id="storeGrid">
-                <!-- Pwodwi yo ap afiche la otomatikman -->
-            </div>
+            <div class="store-grid" id="storeGrid"></div>
         </div>
 
-        <!-- 2. Pwofil Store (Store Profile View) -->
+        <!-- 2. Pwofil Store -->
         <div id="profileSection" class="section">
             <h1>Pwofil Store Nou an</h1>
             <div class="info-card">
                 <h3 style="margin-top: 0;">Byenveni nan Blanco Multi-Services</h3>
-                <p><strong>Blanco Multi-Services</strong> se yon biznis ki la pou ofri w bon jan kalite pwodwi ak sèvis serye ki reponn ak bezwen w chak jou. Nou espesyalize nan vant bon jan kalite pwodwi natirèl (tankou Miel Pur) ak aksesoris élégant (tankou Hair Accessories) ansanm ak anpil lòt sèvis pwofesyonèl.</p>
-                
-                <h3>Misyon Nou</h3>
-                <p>Bay kliyan nou yo yon eksperyans achte ki fasil, rapid, epi an sekirite. Nou pran angajman pou n toujou kenbe pi bon estanda nan kalite ak sèvis kliyan.</p>
-                
-                <h3>Poukisa Chwazi Nou?</h3>
-                <ul style="margin-left: 20px; margin-top: 8px;">
-                    <li>Pwodwi sètifye ak bon jan kalite garanti.</li>
-                    <li>Fasilite nan peman (Natcash ak Sogebank).</li>
-                    <li>Sèvis kliyan disponib sou WhatsApp pou reponn tout kesyon ou yo.</li>
-                </ul>
+                <p><strong>Blanco Multi-Services</strong> se yon biznis ki la pou ofri w bon jan kalite pwodwi ak sèvis serye ki reponn ak bezwen w chak jou.</p>
             </div>
         </div>
 
-        <!-- 3. Kontakte Nou (Contact Us View) -->
+        <!-- 3. Kontakte Nou -->
         <div id="contactSection" class="section">
             <h1>Kontakte Nou</h1>
             <div class="contact-grid">
@@ -410,10 +367,7 @@
                     <h3 style="color: #27ae60; margin-top: 0;">Enfòmasyon sou Biznis la</h3>
                     <p style="margin-top: 10px;"><strong>📍 Adrès:</strong> Mombin-Crochu, Ayiti</p>
                     <p style="margin-top: 8px;"><strong>📱 WhatsApp:</strong> +509 32 55 2205</p>
-                    <p style="margin-top: 8px;"><strong>⏰ Lè Travay:</strong> Lendi a Samdi (8:00 AM - 6:00 PM)</p>
-                    <p style="margin-top: 15px; font-size: 0.9rem;"><em>Ou ka ekri nou sou WhatsApp tout lè pou nenpòt kesyon oswa kòmand espesyal.</em></p>
                 </div>
-
                 <div class="contact-form-box">
                     <h3 style="color: #1a2332; margin-top: 0;">Voye yon Mesaj Dirèk</h3>
                     <div class="form-group" style="margin-top: 10px;">
@@ -426,27 +380,24 @@
                     </div>
                     <div class="form-group">
                         <label>Mesaj ou a:</label>
-                        <textarea id="contactMesaj" rows="3" placeholder="Ekri kesyon oswa kòmantè w la isit la..."></textarea>
+                        <textarea id="contactMesaj" rows="3" placeholder="Ekri kesyon oswa kòmantè w la..."></textarea>
                     </div>
                     <button class="btn" onclick="voyeMesajKontak()">Voye sou WhatsApp</button>
                 </div>
             </div>
         </div>
 
-        <!-- 4. Panye Kliyan (Cart View) -->
+        <!-- 4. Panye Kliyan -->
         <div id="cartSection" class="section">
             <h1>Panye ou</h1>
-            <div id="cartItemsContainer" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-                <!-- Atik nan panye ap afiche la -->
-            </div>
+            <div id="cartItemsContainer" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
             <div id="cartTotalContainer" style="margin-top: 20px; font-size: 1.2rem; font-weight: bold;"></div>
             <button class="btn" style="margin-top: 15px; max-width: 250px; display: none;" id="checkoutCartBtn" onclick="louvriCheckoutCart()">Pase Kòmand pou Tout</button>
         </div>
 
-        <!-- 5. Jesyon Pwodwi (Admin View) -->
+        <!-- 5. Jesyon Pwodwi (Admin) -->
         <div id="adminSection" class="section">
             <h1>Ajoute oswa Retire Pwodwi</h1>
-            
             <div class="admin-form">
                 <div class="form-group">
                     <label>Non Pwodwi a</label>
@@ -458,7 +409,7 @@
                 </div>
                 <div class="form-group">
                     <label>Deskripsyon</label>
-                    <textarea id="descPwodwi" rows="2" placeholder="Dekri pwodwi a yon ti kras..."></textarea>
+                    <textarea id="descPwodwi" rows="2" placeholder="Dekri pwodwi a..."></textarea>
                 </div>
                 <div class="form-group">
                     <label>Pri (HTG)</label>
@@ -482,14 +433,12 @@
                         <th>Aksyon</th>
                     </tr>
                 </thead>
-                <tbody id="adminTableBody">
-                </tbody>
+                <tbody id="adminTableBody"></tbody>
             </table>
         </div>
-
     </div>
 
-    <!-- Modal Peman (Checkout Modal) -->
+    <!-- Modal Peman -->
     <div id="checkoutModal" class="modal">
         <div class="modal-content">
             <div class="modal-title" id="modalProductName">Pase Kòmand</div>
@@ -501,41 +450,30 @@
                 <div class="payment-option" id="optSogebank" onclick="chwaziPeman('sogebank')">Sogebank</div>
             </div>
 
-            <!-- Enfòmasyon Ajan Natcash -->
             <div id="natcashDetails">
                 <div class="agent-box">
                     <strong>📱 Enfòmasyon Ajan Natcash:</strong><br>
                     - Kòd Ajan: <strong style="color: #c0392b;">297196</strong><br>
-                    - Non Ajan: <strong>Edouard Fontal</strong><br><br>
-                    <em>Tanpri voye lajan an sou kòd ajan sa a anvan ou soumèt kòmand la.</em>
+                    - Non Ajan: <strong>Edouard Fontal</strong>
                 </div>
-
                 <div class="form-group">
                     <label>Nimewo WhatsApp ou:</label>
                     <input type="text" id="telClient" placeholder="Eg: +509 ...">
                 </div>
-
                 <div class="form-group">
                     <label>Kòd Referans Tranzaksyon Natcash:</label>
                     <input type="text" id="kodTranzaksyon" placeholder="Eg: TXN123456...">
                 </div>
             </div>
 
-            <!-- Detay Peman Sogebank -->
             <div id="sogebankDetails" style="display: none; margin-bottom: 15px;">
                 <div class="agent-box" style="background: #fffaf0; border-color: #dd6b20;">
                     <strong>🏦 Nòt Peman Sogebank:</strong><br>
-                    <em>Nimewo kont: 4601092010. Lè depo a fèt, tanpri mete foto resi tranzaksyon an nan espas ki anba a.</em>
+                    <em>Nimewo kont: 4601092010.</em>
                 </div>
-
                 <div class="form-group">
                     <label>Nimewo WhatsApp ou:</label>
                     <input type="text" id="telClientSogebank" placeholder="Eg: +509 ...">
-                </div>
-
-                <div class="form-group">
-                    <label>Telechaje Foto Resi Depo a:</label>
-                    <input type="file" id="resiSogebank" accept="image/*">
                 </div>
             </div>
 
@@ -544,44 +482,79 @@
         </div>
     </div>
 
-    <script>
+    <!-- Firebase SDK Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Konfigirasyon Firebase ou a
+        const firebaseConfig = {
+          apiKey: "AIzaSyCe9NXI1FmmMPHqf9Ch-fD2gU3gloaVUWs",
+          authDomain: "blanco-multiservices-store.firebaseapp.com",
+          projectId: "blanco-multiservices-store",
+          storageBucket: "blanco-multiservices-store.firebasestorage.app",
+          messagingSenderId: "743397882773",
+          appId: "1:743397882773:web:2ac47bc7fba623cf67949c",
+          measurementId: "G-ZJNK4LJXZ9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         const WHATSAPP_NUMBER = "50932552205"; 
+        const ADMIN_PASSWORD = "blanco2026";
+        
         let pwodwiList = [];
         let panye = [];
         let metyePemanChwazi = "natcash";
         let aktifPwodwiAchte = null;
         let isCartCheckout = false;
-        
-        const ADMIN_PASSWORD = "blanco2026";
 
-        // Fonksyon pou chaje pwodwi yo depi nan Firebase Firestore an tan reyèl
-        function chajePwodwiSotiFirebase() {
-            db.collection("products").onSnapshot((snapshot) => {
+        // Fè ekspòtasyon fonksyon yo nan nivo window pou HTML la ka wè yo
+        window.chanjeSeksyon = chanjeSeksyon;
+        window.fèDemandAdmin = fèDemandAdmin;
+        window.meteNanPanye = meteNanPanye;
+        window.louvriCheckout = louvriCheckout;
+        window.louvriCheckoutCart = louvriCheckoutCart;
+        window.retireNanPanye = retireNanPanye;
+        window.ajoutePwodwi = ajoutePwodwi;
+        window.efasePwodwi = efasePwodwi;
+        window.voyeMesajKontak = voyeMesajKontak;
+        window.fèmenModal = fèmenModal;
+        window.chwaziPeman = chwaziPeman;
+        window.konfimeEpiPeye = konfimeEpiPeye;
+
+        // Tande chanjman an tan reyèl nan baz done Firestore la
+        function koutePwodwiAnTanReyel() {
+            onSnapshot(collection(db, "produits"), (snapshot) => {
                 pwodwiList = [];
-                snapshot.forEach((doc) => {
-                    pwodwiList.push({ id: doc.id, ...doc.data() });
+                snapshot.forEach((docSnap) => {
+                    pwodwiList.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                
-                // Si baz done a vid nèt, ajoute 2 pwodwi pa defand yo pou premye fwa
-                if (pwodwiList.length === 0) {
-                    initePwodwiDefo();
-                } else {
-                    aficheMagazen();
-                    aficheAdminTablo();
-                }
+                aficheMagazen();
+                aficheAdminTablo();
             }, (error) => {
-                console.error("Erè nan chaje pwodwi yo: ", error);
+                console.log("Erè nan chajman an tan reyèl: ", error);
             });
         }
 
-        function initePwodwiDefo() {
-            let defo = [
-                { non: "Miel Pur", mak: "Blanco Bio", desc: "Miel natirèl bon kalite pou sante w.", pri: 350, imaj: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=400&q=80" },
-                { non: "Hair Accessories", mak: "Blanco Style", desc: "Akseswa cheve elegant pou tout okazyon.", pri: 150, imaj: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=400&q=80" }
-            ];
-            defo.forEach(p => {
-                db.collection("products").add(p);
+        function chanjeSeksyon(seksyon) {
+            ['shop', 'profile', 'contact', 'cart', 'admin'].forEach(s => {
+                let secEl = document.getElementById(s + 'Section');
+                if(secEl) secEl.classList.remove('active');
+                let btn = document.getElementById('btn' + s.charAt(0).toUpperCase() + s.slice(1));
+                if(btn) btn.classList.remove('active');
             });
+
+            let targetSec = document.getElementById(seksyon + 'Section');
+            if(targetSec) targetSec.classList.add('active');
+            
+            let activeBtn = document.getElementById('btn' + seksyon.charAt(0).toUpperCase() + seksyon.slice(1));
+            if(activeBtn) activeBtn.classList.add('active');
+
+            if (seksyon === 'shop') aficheMagazen();
+            if (seksyon === 'cart') afichePanye();
+            if (seksyon === 'admin') aficheAdminTablo();
         }
 
         function fèDemandAdmin() {
@@ -589,55 +562,20 @@
             if (modpasAntre === ADMIN_PASSWORD) {
                 chanjeSeksyon('admin');
             } else if (modpasAntre !== null) {
-                alert("Modpas la pa kòrèk! Aksè refize.");
-            }
-        }
-
-        function chanjeSeksyon(seksyon) {
-            document.getElementById('shopSection').classList.remove('active');
-            document.getElementById('profileSection').classList.remove('active');
-            document.getElementById('contactSection').classList.remove('active');
-            document.getElementById('cartSection').classList.remove('active');
-            document.getElementById('adminSection').classList.remove('active');
-            
-            document.getElementById('btnShop').classList.remove('active');
-            document.getElementById('btnProfile').classList.remove('active');
-            document.getElementById('btnContact').classList.remove('active');
-            document.getElementById('btnCart').classList.remove('active');
-            document.getElementById('btnAdmin').classList.remove('active');
-
-            if (seksyon === 'shop') {
-                document.getElementById('shopSection').classList.add('active');
-                document.getElementById('btnShop').classList.add('active');
-                aficheMagazen();
-            } else if (seksyon === 'profile') {
-                document.getElementById('profileSection').classList.add('active');
-                document.getElementById('btnProfile').classList.add('active');
-            } else if (seksyon === 'contact') {
-                document.getElementById('contactSection').classList.add('active');
-                document.getElementById('btnContact').classList.add('active');
-            } else if (seksyon === 'cart') {
-                document.getElementById('cartSection').classList.add('active');
-                document.getElementById('btnCart').classList.add('active');
-                afichePanye();
-            } else if (seksyon === 'admin') {
-                document.getElementById('adminSection').classList.add('active');
-                document.getElementById('btnAdmin').classList.add('active');
-                aficheAdminTablo();
+                alert("Modpas la pa kòrèk!");
             }
         }
 
         function aficheMagazen() {
             let grid = document.getElementById('storeGrid');
+            if (!grid) return;
             grid.innerHTML = "";
-
             if (pwodwiList.length === 0) {
-                grid.innerHTML = `<p style="color: #718096;">Pa gen pwodwi ki disponib pou kounye a.</p>`;
+                grid.innerHTML = `<p style="color: #718096;">Pa gen pwodwi ki disponib.</p>`;
                 return;
             }
-
             pwodwiList.forEach(p => {
-                let imgDefault = p.imaj ? p.imaj : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80";
+                let imgDefault = p.imaj || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80";
                 let card = document.createElement('div');
                 card.className = "product-card";
                 card.innerHTML = `
@@ -662,7 +600,7 @@
             if (pwodwi) {
                 panye.push(pwodwi);
                 document.getElementById('cartCount').innerText = panye.length;
-                alert(`"${pwodwi.non}" mete nan panye a avèk siksè!`);
+                alert(`"${pwodwi.non}" mete nan panye a!`);
             }
         }
 
@@ -670,10 +608,11 @@
             let container = document.getElementById('cartItemsContainer');
             let totalContainer = document.getElementById('cartTotalContainer');
             let btnCheckout = document.getElementById('checkoutCartBtn');
+            if (!container) return;
             container.innerHTML = "";
 
             if (panye.length === 0) {
-                container.innerHTML = `<p style="color: #718096;">Panye ou vid pou kounye a.</p>`;
+                container.innerHTML = `<p style="color: #718096;">Panye ou vid.</p>`;
                 totalContainer.innerHTML = "";
                 btnCheckout.style.display = 'none';
                 return;
@@ -685,9 +624,7 @@
                 let div = document.createElement('div');
                 div.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0;";
                 div.innerHTML = `
-                    <div>
-                        <strong>${item.non}</strong> (${item.mak || 'Blanco'}) - <span style="color: #27ae60;">${item.pri} HTG</span>
-                    </div>
+                    <div><strong>${item.non}</strong> - <span style="color: #27ae60;">${item.pri} HTG</span></div>
                     <button class="btn btn-danger" onclick="retireNanPanye(${index})">Retire</button>
                 `;
                 container.appendChild(div);
@@ -705,18 +642,16 @@
 
         function aficheAdminTablo() {
             let tbody = document.getElementById('adminTableBody');
+            if (!tbody) return;
             tbody.innerHTML = "";
-
             if (pwodwiList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #777;">Pa gen pwodwi.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center;">Pa gen pwodwi.</td></tr>`;
                 return;
             }
-
             pwodwiList.forEach((p) => {
-                let imgDefault = p.imaj ? p.imaj : "";
                 let row = tbody.insertRow();
                 row.innerHTML = `
-                    <td><img src="${imgDefault}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
+                    <td><img src="${p.imaj || ''}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;"></td>
                     <td>${p.non}</td>
                     <td>${p.mak || '-'}</td>
                     <td>${p.pri} HTG</td>
@@ -725,7 +660,7 @@
             });
         }
 
-        function ajoutePwodwi() {
+        async function ajoutePwodwi() {
             let non = document.getElementById('nonPwodwi').value.trim();
             let mak = document.getElementById('makPwodwi').value.trim();
             let desc = document.getElementById('descPwodwi').value.trim();
@@ -733,37 +668,35 @@
             let inputFile = document.getElementById('imajDosye');
 
             if (non === "" || pri === "") {
-                alert("Tanpri mete omwen non ak pri pwodwi a!");
+                alert("Tanpri mete non ak pri pwodwi a!");
                 return;
             }
 
-            function soumètNanFirestore(imgUrl) {
-                let nouvoPwodwi = {
-                    non: non,
-                    mak: mak,
-                    desc: desc,
-                    pri: Number(pri),
-                    imaj: imgUrl || ""
-                };
-                
-                db.collection("products").add(nouvoPwodwi)
-                .then(() => {
+            async function saveToFirestore(imgUrl) {
+                try {
+                    await addDoc(collection(db, "produits"), {
+                        non: non,
+                        mak: mak,
+                        desc: desc,
+                        pri: Number(pri),
+                        imaj: imgUrl,
+                        createdAt: Date.now()
+                    });
                     netwayeFomilè();
                     alert("Pwodwi a anrejistre avèk siksè sou Firebase!");
-                })
-                .catch((error) => {
-                    alert("Erè pandan n t ap anrejistre pwodwi a: " + error.message);
-                });
+                } catch (e) {
+                    alert("Erè pandan anrejistreman an: " + e.message);
+                }
             }
 
             if (inputFile.files && inputFile.files[0]) {
                 let reader = new FileReader();
-                reader.onload = function(e) {
-                    soumètNanFirestore(e.target.result);
+                reader.onload = async function(e) { 
+                    await saveToFirestore(e.target.result); 
                 };
                 reader.readAsDataURL(inputFile.files[0]);
             } else {
-                soumètNanFirestore("");
+                await saveToFirestore("");
             }
         }
 
@@ -775,13 +708,13 @@
             document.getElementById('imajDosye').value = "";
         }
 
-        function efasePwodwi(id) {
-            if (confirm("Èske w vle efase pwodwi sa a nèt nan baz done a?")) {
-                db.collection("products").doc(id).delete().then(() => {
-                    alert("Pwodwi a efase ak siksè!");
-                }).catch((error) => {
-                    alert("Erè pou efase pwodwi a: " + error.message);
-                });
+        async function efasePwodwi(id) {
+            if (confirm("Èske w vle efase pwodwi sa a nan baz done a?")) {
+                try {
+                    await deleteDoc(doc(db, "produits", id));
+                } catch (e) {
+                    alert("Erè pandan efasman an: " + e.message);
+                }
             }
         }
 
@@ -789,24 +722,20 @@
             let nom = document.getElementById('contactNom').value.trim();
             let tel = document.getElementById('contactTel').value.trim();
             let mesaj = document.getElementById('contactMesaj').value.trim();
-
             if (nom === "" || tel === "" || mesaj === "") {
-                alert("Tanpri ranpli tout espas yo anvan ou voye mesaj la!");
+                alert("Tanpri ranpli tout espas yo!");
                 return;
             }
-
-            let mesajFinal = `Bonjou Blanco Multi-Services,%0AMwen rele: *${encodeURIComponent(nom)}*%0ANimewo WhatsApp mwen: *${tel}*%0A%0A*Mesaj:*%0A${encodeURIComponent(mesaj)}`;
-            let urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${mesajFinal}`;
-            window.open(urlWhatsApp, '_blank');
+            let url = `https://wa.me/${WHATSAPP_NUMBER}?text=Non:%20${encodeURIComponent(nom)}%0ATel:%20${tel}%0AMesaj:%20${encodeURIComponent(mesaj)}`;
+            window.open(url, '_blank');
         }
 
         function louvriCheckout(id) {
             isCartCheckout = false;
             aktifPwodwiAchte = pwodwiList.find(p => p.id === id);
             if (!aktifPwodwiAchte) return;
-
             document.getElementById('modalProductName').innerText = "Kòmand: " + aktifPwodwiAchte.non;
-            document.getElementById('modalProductPrice').innerText = "Total pou peye: " + aktifPwodwiAchte.pri + " HTG";
+            document.getElementById('modalProductPrice').innerText = "Total: " + aktifPwodwiAchte.pri + " HTG";
             document.getElementById('checkoutModal').style.display = 'flex';
         }
 
@@ -814,9 +743,8 @@
             if (panye.length === 0) return;
             isCartCheckout = true;
             let total = panye.reduce((sum, item) => sum + Number(item.pri), 0);
-
             document.getElementById('modalProductName').innerText = "Kòmand Panye (" + panye.length + " atik)";
-            document.getElementById('modalProductPrice').innerText = "Total pou peye: " + total + " HTG";
+            document.getElementById('modalProductPrice').innerText = "Total: " + total + " HTG";
             document.getElementById('checkoutModal').style.display = 'flex';
         }
 
@@ -840,47 +768,14 @@
         }
 
         function konfimeEpiPeye() {
-            let mesajWhatsApp = "";
-
-            if (metyePemanChwazi === 'natcash') {
-                let telClient = document.getElementById('telClient').value.trim();
-                let kodTranzaksyon = document.getElementById('kodTranzaksyon').value.trim();
-
-                if (telClient === "" || kodTranzaksyon === "") {
-                    alert("Tanpri antre nimewo WhatsApp ou ak kòd referans tranzaksyon Natcash la!");
-                    return;
-                }
-
-                if (isCartCheckout) {
-                    let total = panye.reduce((sum, item) => sum + Number(item.pri), 0);
-                    let lisAtik = panye.map(i => `- ${i.non} (${i.pri} HTG)`).join("\n");
-                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè peman Natcash la sou kòd ajan w lan.%0A%0A*Atik kòmande yo:*%0A${encodeURIComponent(lisAtik)}%0A%0A*Total:* ${total} HTG%0A*Nimewo WhatsApp mwen:* ${telClient}%0A*Kòd Referans:* ${kodTranzaksyon}`;
-                } else {
-                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè peman Natcash la sou kòd ajan w lan pou pwodwi sa a:%0A%0A*Pwodwi:* ${encodeURIComponent(aktifPwodwiAchte.non)}%0A*Pri:* ${aktifPwodwiAchte.pri} HTG%0A*Nimewo WhatsApp mwen:* ${telClient}%0A*Kòd Referans:* ${kodTranzaksyon}`;
-                }
-            } else {
-                let telClientSogebank = document.getElementById('telClientSogebank').value.trim();
-                let resiInput = document.getElementById('resiSogebank');
-
-                if (telClientSogebank === "") {
-                    alert("Tanpri antre nimewo WhatsApp ou!");
-                    return;
-                }
-
-                let genResi = resiInput.files && resiInput.files[0] ? "Wi (M ap voye foto a)" : "Non";
-
-                if (isCartCheckout) {
-                    let total = panye.reduce((sum, item) => sum + Number(item.pri), 0);
-                    let lisAtik = panye.map(i => `- ${i.non} (${i.pri} HTG)`).join("\n");
-                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè depo Sogebank la epi m ap voye foto resi a ba ou.%0A%0A*Atik kòmande yo:*%0A${encodeURIComponent(lisAtik)}%0A%0A*Total:* ${total} HTG%0A*Nimewo WhatsApp mwen:* ${telClientSogebank}%0A*Resi Depo tache:* ${genResi}`;
-                } else {
-                    mesajWhatsApp = `Bonjou Blanco Multi-Services,%0AMwen fè depo Sogebank la pou pwodwi sa a epi m ap voye foto resi a ba ou:%0A%0A*Pwodwi:* ${encodeURIComponent(aktifPwodwiAchte.non)}%0A*Pri:* ${aktifPwodwiAchte.pri} HTG%0A*Nimewo WhatsApp mwen:* ${telClientSogebank}%0A*Resi Depo tache:* ${genResi}`;
-                }
+            let tel = metyePemanChwazi === 'natcash' ? document.getElementById('telClient').value.trim() : document.getElementById('telClientSogebank').value.trim();
+            let kodTranzak = metyePemanChwazi === 'natcash' ? document.getElementById('kodTranzaksyon').value.trim() : "";
+            if (!tel) {
+                alert("Tanpri antre nimewo WhatsApp ou!");
+                return;
             }
-
-            let urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${mesajWhatsApp}`;
-            window.open(urlWhatsApp, '_blank');
-
+            let text = isCartCheckout ? `Kòmand panye soti nan telefòn. Tel: ${tel}` : `Kòmand pou: ${aktifPwodwiAchte.non}. Tel: ${tel} ${kodTranzak ? '- Kòd Tranzaksyon: ' + kodTranzak : ''}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
             fèmenModal();
             if (isCartCheckout) {
                 panye = [];
@@ -889,8 +784,8 @@
             }
         }
 
-        // Kòmanse chaje done yo nan Firebase lè paj la ouvri
-        chajePwodwiSotiFirebase();
+        // Lanse koute baz done a lè paj la chaje
+        koutePwodwiAnTanReyel();
     </script>
 </body>
 </html>
